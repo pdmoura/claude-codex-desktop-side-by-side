@@ -1,4 +1,4 @@
-# Claude Desktop Side by Side
+# Claude & Codex Desktop Side by Side
 
 [English](README.md) | **Português (Brasil)** | [Español](README.es.md)
 
@@ -8,21 +8,24 @@
 <p align="center"><b>Sua conta principal do Claude em laranja, uma segunda conta em azul.<br>As duas abertas ao mesmo tempo, cada uma com seu próprio botão na barra de tarefas.</b></p>
 
 > [!IMPORTANT]
-> **Para entrar em cada perfil extra, use "Continue with email": digite seu e-mail e depois digite no app o código que você receber. Não clique no link do e-mail e não use "Continue with Google".**
+> **Para entrar em cada perfil extra do Claude, use "Continue with email": digite seu e-mail e depois digite no app o código que você receber. Não clique no link do e-mail e não use "Continue with Google".**
 > O login com Google (e o link do e-mail) te leva de volta para a janela principal do Claude, e o novo perfil nunca termina o login. [Detalhes](#sign-in-important)
 
 Use **duas ou mais contas do Claude Desktop ao mesmo tempo**, por exemplo uma conta pessoal e uma do trabalho, ou contas de duas empresas diferentes. Cada uma ganha sua própria janela e seu próprio **ícone colorido**.
 
 Chega de sair e entrar de novo para trocar de conta.
 
-**Ir para:** [Instalar no Windows](#install-windows) · [Instalar no macOS](#macos-experimental) · [Entrar na conta](#sign-in-important) · [`/handoff`](#handoff)
+**Novidade: também funciona com o app ChatGPT / Codex da OpenAI no Windows.** Veja [ChatGPT / Codex](#codex).
+
+**Ir para:** [Instalar no Windows](#install-windows) · [Instalar no macOS](#macos-experimental) · [Entrar na conta](#sign-in-important) · [`/handoff`](#handoff) · [ChatGPT / Codex](#codex)
 
 | Plataforma | Status | O que você ganha |
 |---|---|---|
 | **Windows 10/11** | ✅ Testado | Contas separadas lado a lado, atalho colorido na área de trabalho e no menu Iniciar **e botão colorido na barra de tarefas**, além do [`/handoff`](#handoff) para continuar uma conversa do Claude Code em outra conta |
+| **Windows, [ChatGPT / Codex](#codex)** | ✅ Testado no Windows 11 | Contas separadas do ChatGPT lado a lado, com atalhos e botões coloridos na barra de tarefas |
 | **macOS** | 🧪 Experimental, não testado | Contas separadas lado a lado e um app de atalho colorido (Dock/Launchpad/Spotlight). A janela aberta continua com o ícone normal do Claude no Dock |
 
-> **Solução alternativa não oficial, feita pela comunidade.** Não é afiliada, endossada nem suportada pela Anthropic. Ela usa comportamentos padrão do Electron e do sistema operacional, não um recurso documentado do Claude, então uma atualização do app pode quebrá-la. O suporte nativo a várias contas foi pedido em [anthropics/claude-code#18435](https://github.com/anthropics/claude-code/issues/18435). Se você também quer isso, deixe um 👍 lá.
+> **Solução alternativa não oficial, feita pela comunidade.** Não é afiliada, endossada nem suportada pela Anthropic nem pela OpenAI. Ela usa comportamentos padrão do Electron e do sistema operacional, não um recurso documentado do Claude, então uma atualização do app pode quebrá-la. O suporte nativo a várias contas foi pedido em [anthropics/claude-code#18435](https://github.com/anthropics/claude-code/issues/18435). Se você também quer isso, deixe um 👍 lá.
 
 ## Como funciona
 
@@ -54,7 +57,7 @@ Há duas formas de instalar. As duas fazem exatamente a mesma coisa, então esco
 2. Copie esta linha, cole na janela (**Ctrl+V** ou botão direito do mouse) e aperte **Enter**:
 
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -Command "cd ([IO.Path]::GetTempPath()); iwr https://github.com/pdmoura/claude-desktop-side-by-side/archive/refs/heads/main.zip -OutFile claude-side-by-side.zip -UseBasicParsing; Expand-Archive claude-side-by-side.zip claude-side-by-side -Force; & .\claude-side-by-side\claude-desktop-side-by-side-main\claude-profile.ps1 -Install -Name Trabalho -Color blue"
+   powershell -NoProfile -ExecutionPolicy Bypass -Command "cd ([IO.Path]::GetTempPath()); iwr https://github.com/pdmoura/claude-codex-desktop-side-by-side/archive/refs/heads/main.zip -OutFile claude-side-by-side.zip -UseBasicParsing; rm claude-side-by-side -Recurse -Force -ErrorAction Ignore; Expand-Archive claude-side-by-side.zip claude-side-by-side; & (Resolve-Path .\claude-side-by-side\*\claude-profile.ps1).Path -Install -Name Trabalho -Color blue"
    ```
 
    O final da linha, `-Name Trabalho -Color blue`, é o nome da conta e a cor do ícone. Você pode trocar os dois antes de apertar Enter: veja [Opções](#install-options).
@@ -63,7 +66,7 @@ Isso baixa a versão atual deste projeto para a sua pasta Temp e roda o instalad
 
 #### Passo a passo (baixando antes)
 
-1. **Baixe os arquivos.** No topo desta página, clique no botão verde **Code** e depois em **Download ZIP**. Na pasta Downloads, clique com o botão direito no arquivo ZIP e escolha **Extrair tudo**. Se você usa Git, também pode clonar: `git clone https://github.com/pdmoura/claude-desktop-side-by-side.git`
+1. **Baixe os arquivos.** No topo desta página, clique no botão verde **Code** e depois em **Download ZIP**. Na pasta Downloads, clique com o botão direito no arquivo ZIP e escolha **Extrair tudo**. Se você usa Git, também pode clonar: `git clone https://github.com/pdmoura/claude-codex-desktop-side-by-side.git`
 
    Leia os scripts antes de executá-los, como você deve fazer com qualquer script da internet. O [`claude-profile.ps1`](claude-profile.ps1) é o instalador. O [`claude-handoff.ps1`](claude-handoff.ps1) e a pasta [`skills`](skills/handoff/SKILL.md) adicionam o [`/handoff`](#handoff).
 2. **Abra o PowerShell nessa pasta.** Abra a pasta extraída no Explorador de Arquivos. Se só aparecer outra pasta com o mesmo nome, abra essa também: você está no lugar certo quando enxergar o arquivo `claude-profile.ps1`. Depois clique na barra de endereço no topo, digite `powershell` e aperte **Enter**. Uma janela do PowerShell abre, já na pasta certa.
@@ -192,6 +195,69 @@ claude-handoff -Install                          # adicionar o /handoff em todas
 
 ---
 
+<a id="codex"></a>
+## ChatGPT / Codex (Windows)
+
+<p align="center">
+  <img src="docs/codex-accounts-taskbar.png" alt="Três ícones do ChatGPT na barra de tarefas do Windows: a conta principal em branco, uma segunda conta em verde e uma terceira em azul" width="276">
+</p>
+
+O [`codex-profile.ps1`](codex-profile.ps1) faz o mesmo com o app ChatGPT da OpenAI para computador, que inclui o Codex: cada conta extra ganha sua própria janela, login, configurações, conversas do Codex e ícone colorido. Seu ChatGPT normal não é alterado e continua sendo sua conta principal. Você não precisa ter o Claude instalado para usar.
+
+Testado no Windows 11 com o ChatGPT 26.1218.14179.0 da Microsoft Store, com o app principal e dois perfis abertos ao mesmo tempo. Não é afiliado, endossado nem suportado pela OpenAI.
+
+### Criar um perfil
+
+Abra o PowerShell pelo menu **Iniciar**, cole esta linha e aperte **Enter**. Troque `Trabalho` e `green` pelo nome e pela [cor](#colors) que você quiser:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -Command "cd ([IO.Path]::GetTempPath()); iwr https://github.com/pdmoura/claude-codex-desktop-side-by-side/archive/refs/heads/main.zip -OutFile claude-side-by-side.zip -UseBasicParsing; rm claude-side-by-side -Recurse -Force -ErrorAction Ignore; Expand-Archive claude-side-by-side.zip claude-side-by-side; & (Resolve-Path .\claude-side-by-side\*\codex-profile.ps1).Path -Install -Name Trabalho -Color green"
+```
+
+Se você baixou o projeto, rode esta linha na pasta dele:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\codex-profile.ps1 -Install -Name Trabalho -Color green
+```
+
+Depois abra o **ChatGPT (Trabalho)** pela área de trabalho ou pelo menu Iniciar e entre na conta. Rode a linha de novo com outro nome e outra cor para cada conta extra.
+
+**Entrar na conta é mais simples do que no Claude:** o navegador devolve o login para a janela que pediu, não para o app principal. Só entre em **uma conta por vez**, porque todas as janelas usam as mesmas portas locais para isso.
+
+### Outros comandos
+
+```powershell
+$cp = "$env:USERPROFILE\.codex-profiles\codex-profile.ps1"
+
+powershell -ExecutionPolicy Bypass -File $cp -List                               # lista os perfis
+powershell -ExecutionPolicy Bypass -File $cp -Install -Name Trabalho -Color purple    # muda a cor (mantém o login)
+powershell -ExecutionPolicy Bypass -File $cp -Uninstall -Name Trabalho                # remove os atalhos, mantém login e conversas
+powershell -ExecutionPolicy Bypass -File $cp -Uninstall -Name Trabalho -RemoveData    # remove tudo desse perfil
+```
+
+### Bom saber
+
+- **Mensagem de configuração do Windows:** se um perfil pedir acesso de administrador para concluir a configuração do Windows, prefira **Continuar sem acesso de administrador**. O sandbox do Codex usa contas do Windows compartilhadas pelo computador todo, mas guarda os segredos delas em cada perfil, então uma configuração completa em um segundo perfil pode fazer o app principal pedir a configuração de novo. Isso foi deduzido de como os arquivos são guardados, não testado.
+- **Fechar a janela pode deixar a conta rodando na bandeja do sistema** (ao lado do relógio). Abra o atalho de novo para trazê-la de volta, ou saia dela pela bandeja.
+- Links `codex://` e arquivos abertos com o ChatGPT vão para o app principal.
+- Configurações, plugins e servidores MCP são separados em cada perfil.
+- Os perfis abrem um depois do outro, com alguns segundos de intervalo: o app travou uma vez nos testes quando dois abriram no mesmo segundo.
+- Como nos perfis do Claude, um pequeno processo oculto do PowerShell fica em segundo plano para manter o ícone e reabrir o perfil se uma atualização do app o fechar. A reabertura depois de uma atualização ainda não foi testada com o ChatGPT.
+- O [`/handoff`](#handoff) é só para o Claude Code. Ainda não há versão deste script para macOS.
+
+### Como funciona e onde ficam os dados
+
+O lançador abre o app instalado com `--user-data-dir` e duas variáveis de ambiente que o app lê. Elas não são documentadas, então uma atualização do app pode mudar isso.
+
+| Pasta | Definida com | O que guarda |
+|---|---|---|
+| `%USERPROFILE%\.codex-profiles\<Nome>\home` | `CODEX_HOME` | Login, configurações e conversas do Codex |
+| `%USERPROFILE%\.codex-profiles\<Nome>\data` | `CODEX_ELECTRON_USER_DATA_PATH` | Dados da janela e a sessão web do ChatGPT |
+
+O ícone colorido é o logo branco do próprio app sobre um fundo colorido, feito no seu computador.
+
+---
+
 ## macOS (experimental)
 
 > 🧪 **Não testado.** O script de macOS usa o mesmo mecanismo do Electron que o de Windows, mas ainda não foi executado em um Mac. Se você testar, envie um [relatório de teste no macOS](../../issues/new?template=macos_test_report.yml), mesmo que tudo tenha funcionado.
@@ -206,7 +272,7 @@ claude-handoff -Install                          # adicionar o /handoff em todas
 ### Criar um perfil
 
 ```bash
-curl -O https://raw.githubusercontent.com/pdmoura/claude-desktop-side-by-side/main/claude-profile.sh
+curl -O https://raw.githubusercontent.com/pdmoura/claude-codex-desktop-side-by-side/main/claude-profile.sh
 less claude-profile.sh           # leia antes
 chmod +x claude-profile.sh
 ./claude-profile.sh install Trabalho blue
@@ -238,7 +304,7 @@ macOS com o Claude Desktop em `/Applications` ou `~/Applications`. Só são usad
 <a id="sign-in-important"></a>
 ## Entrar na conta (importante)
 
-Vale para todas as plataformas. Abra o perfil e então:
+Vale para o Claude em todas as plataformas (para o ChatGPT, veja [ChatGPT / Codex](#codex)). Abra o perfil e então:
 
 1. Clique em **Continue with email** (ou a opção de e-mail equivalente, se o app estiver em português). Não use "Continue with Google".
 2. Digite o e-mail da conta (endereços do Gmail e do Google Workspace também funcionam).
@@ -253,7 +319,7 @@ Se a sua empresa só permite login com Google/SSO, copie o link `claude://...` n
 
 `red` (vermelho), `orange` (laranja), `yellow` (amarelo), `green` (verde), `teal` (verde-azulado), `blue` (azul), `indigo` (índigo), `purple` (roxo), `pink` (rosa), ou qualquer número de matiz de `0` a `360` (por exemplo `195` para azul-celeste ou `300` para magenta). Use os nomes em inglês no comando.
 
-A cor é uma mudança de matiz do logo do Claude, então mantém o brilho e a saturação originais. Preto, branco, cinza e cores exatas em hexadecimal não são suportados.
+A cor é uma mudança de matiz do logo do Claude, então mantém o brilho e a saturação originais. Preto, branco, cinza e cores exatas em hexadecimal não são suportados. Os perfis do ChatGPT aceitam os mesmos nomes de cores, usados no fundo do ícone.
 
 ## Limitações
 

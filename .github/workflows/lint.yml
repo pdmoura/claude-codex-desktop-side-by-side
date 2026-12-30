@@ -18,7 +18,7 @@ jobs:
         shell: powershell
         run: |
           $failed = $false
-          foreach ($f in 'claude-profile.ps1', 'claude-handoff.ps1') {
+          foreach ($f in 'claude-profile.ps1', 'claude-handoff.ps1', 'codex-profile.ps1') {
             $errs = $null; $tokens = $null
             [void][System.Management.Automation.Language.Parser]::ParseFile("$PWD\$f", [ref]$tokens, [ref]$errs)
             if ($errs) { $errs | Format-List; $failed = $true } else { Write-Output "$f parses cleanly on Windows PowerShell $($PSVersionTable.PSVersion)" }
@@ -28,7 +28,7 @@ jobs:
         shell: pwsh
         run: |
           if (-not (Get-Module -ListAvailable PSScriptAnalyzer)) { Install-Module PSScriptAnalyzer -Force -Scope CurrentUser }
-          $results = @('./claude-profile.ps1', './claude-handoff.ps1') | ForEach-Object { Invoke-ScriptAnalyzer -Path $_ -Severity Error }
+          $results = @('./claude-profile.ps1', './claude-handoff.ps1', './codex-profile.ps1') | ForEach-Object { Invoke-ScriptAnalyzer -Path $_ -Severity Error }
           $results | Format-Table -AutoSize
           if ($results) { exit 1 }
 

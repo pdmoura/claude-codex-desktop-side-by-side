@@ -14,9 +14,9 @@ You should get a response within a few days. Once a fix is ready, it will be rel
 
 ## Scope
 
-In scope: the scripts in this repository (`claude-profile.ps1`, `claude-profile.sh`), for example command injection through profile names or URLs, or unsafe file handling.
+In scope: the scripts in this repository (`claude-profile.ps1`, `claude-handoff.ps1`, `codex-profile.ps1`, `claude-profile.sh`), for example command injection through profile names or URLs, or unsafe file handling.
 
-Out of scope: vulnerabilities in Claude Desktop itself. Report those to Anthropic through their [responsible disclosure program](https://www.anthropic.com/responsible-disclosure-policy).
+Out of scope: vulnerabilities in the apps themselves. Report those in Claude Desktop to Anthropic through their [responsible disclosure program](https://www.anthropic.com/responsible-disclosure-policy), and those in ChatGPT / Codex to OpenAI.
 
 ## Supported versions
 
