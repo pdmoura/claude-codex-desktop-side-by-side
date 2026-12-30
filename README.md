@@ -57,7 +57,7 @@ There are two ways to install. Both do exactly the same thing, so pick one.
 2. Copy this line, paste it into the window (**Ctrl+V** or right-click) and press **Enter**:
 
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -Command "cd ([IO.Path]::GetTempPath()); iwr https://github.com/pdmoura/claude-desktop-side-by-side/archive/refs/heads/main.zip -OutFile claude-side-by-side.zip -UseBasicParsing; rm claude-side-by-side -Recurse -Force -ErrorAction Ignore; Expand-Archive claude-side-by-side.zip claude-side-by-side; & (Resolve-Path .\claude-side-by-side\*\claude-profile.ps1).Path -Install -Name Work -Color blue"
+   powershell -NoProfile -ExecutionPolicy Bypass -Command "cd ([IO.Path]::GetTempPath()); iwr https://github.com/pdmoura/claude-codex-desktop-side-by-side/archive/refs/heads/main.zip -OutFile claude-side-by-side.zip -UseBasicParsing; rm claude-side-by-side -Recurse -Force -ErrorAction Ignore; Expand-Archive claude-side-by-side.zip claude-side-by-side; & (Resolve-Path .\claude-side-by-side\*\claude-profile.ps1).Path -Install -Name Work -Color blue"
    ```
 
    The end of the line, `-Name Work -Color blue`, is the account's name and its icon color. You can change them before pressing Enter: see [Options](#install-options).
@@ -66,7 +66,7 @@ This downloads the current version of this project to your Temp folder and runs 
 
 #### Step by step (download first)
 
-1. **Download the files.** At the top of this page, click the green **Code** button, then **Download ZIP**. In your Downloads folder, right-click the ZIP file and choose **Extract All**. If you use Git, you can clone it instead: `git clone https://github.com/pdmoura/claude-desktop-side-by-side.git`
+1. **Download the files.** At the top of this page, click the green **Code** button, then **Download ZIP**. In your Downloads folder, right-click the ZIP file and choose **Extract All**. If you use Git, you can clone it instead: `git clone https://github.com/pdmoura/claude-codex-desktop-side-by-side.git`
 
    Read the scripts before you run them, as you should with any script from the internet. [`claude-profile.ps1`](claude-profile.ps1) is the installer. [`claude-handoff.ps1`](claude-handoff.ps1) and the [`skills`](skills/handoff/SKILL.md) folder add [`/handoff`](#handoff).
 2. **Open PowerShell in that folder.** Open the extracted folder in File Explorer. If all you see is another folder with the same name, open that one too: you're in the right place when you see `claude-profile.ps1`. Then click the address bar at the top, type `powershell` and press **Enter**. A PowerShell window opens, already in the right folder.
@@ -211,7 +211,7 @@ Tested on Windows 11 with ChatGPT 26.1218.14179.0 from the Microsoft Store, with
 Open PowerShell from the **Start** menu, paste this line and press **Enter**. Change `Work` and `green` to the name and [color](#colors) you want:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -Command "cd ([IO.Path]::GetTempPath()); iwr https://github.com/pdmoura/claude-desktop-side-by-side/archive/refs/heads/main.zip -OutFile claude-side-by-side.zip -UseBasicParsing; rm claude-side-by-side -Recurse -Force -ErrorAction Ignore; Expand-Archive claude-side-by-side.zip claude-side-by-side; & (Resolve-Path .\claude-side-by-side\*\codex-profile.ps1).Path -Install -Name Work -Color green"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "cd ([IO.Path]::GetTempPath()); iwr https://github.com/pdmoura/claude-codex-desktop-side-by-side/archive/refs/heads/main.zip -OutFile claude-side-by-side.zip -UseBasicParsing; rm claude-side-by-side -Recurse -Force -ErrorAction Ignore; Expand-Archive claude-side-by-side.zip claude-side-by-side; & (Resolve-Path .\claude-side-by-side\*\codex-profile.ps1).Path -Install -Name Work -Color green"
 ```
 
 If you downloaded the project instead, run this in its folder:
@@ -271,7 +271,7 @@ The colored icon is the app's own white logo on a colored tile, made on your com
 ### Install a profile
 
 ```bash
-curl -O https://raw.githubusercontent.com/pdmoura/claude-desktop-side-by-side/main/claude-profile.sh
+curl -O https://raw.githubusercontent.com/pdmoura/claude-codex-desktop-side-by-side/main/claude-profile.sh
 less claude-profile.sh           # read it first
 chmod +x claude-profile.sh
 ./claude-profile.sh install Work blue
