@@ -26,19 +26,20 @@ body:
   - type: dropdown
     id: install-type
     attributes:
-      label: How is Claude Desktop installed?
+      label: Which app, and how is it installed?
       options:
-        - Microsoft Store
-        - Installer from claude.ai (Windows)
-        - macOS app
+        - Claude from the Microsoft Store
+        - Claude from the claude.ai installer (Windows)
+        - Claude on macOS
+        - ChatGPT / Codex from the Microsoft Store
         - Not sure
     validations:
       required: true
   - type: input
     id: claude-version
     attributes:
-      label: Claude Desktop version
-      description: Claude menu → About Claude
+      label: App version
+      description: "Claude: Claude menu → About Claude. ChatGPT: run (Get-AppxPackage OpenAI.Codex).Version in PowerShell."
       placeholder: "e.g. 4.23118"
   - type: textarea
     id: command

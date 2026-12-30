@@ -21,9 +21,9 @@ Every pull request is reviewed by the maintainer, has to pass the automatic chec
 ## Project principles
 
 - **Built-in tools only.** The scripts must not download anything or require installing extra software. Windows uses Windows PowerShell 5.1 and .NET; macOS uses `open`, `sips`, `iconutil` and `osascript`.
-- **Never modify Claude.app or Claude.exe.** No patching, re-signing or copying the app. Profiles are separate instances of the unmodified app.
+- **Never modify Claude.app, Claude.exe or ChatGPT.exe.** No patching, re-signing or copying the app. Profiles are separate instances of the unmodified app.
 - **No telemetry, no network calls.**
-- **Compatibility:** the PowerShell script must run on Windows PowerShell 5.1 (not only PowerShell 7). The shell script must run on macOS's built-in **bash 3.2**, so no associative arrays, `${var,,}`, `mapfile`, etc.
+- **Compatibility:** the PowerShell scripts must run on Windows PowerShell 5.1 (not only PowerShell 7). The shell script must run on macOS's built-in **bash 3.2**, so no associative arrays, `${var,,}`, `mapfile`, etc.
 - **Be honest in the docs.** If something is untested or doesn't work, say so in the README.
 
 ## Testing
@@ -31,6 +31,7 @@ Every pull request is reviewed by the maintainer, has to pass the automatic chec
 Please test on a real machine and say in your PR what you tested on:
 
 - **Windows:** install a throwaway profile (`-Install -Name ZzTest -Color green`), open it from the shortcut, check the colored taskbar button, then `-Uninstall -Name ZzTest -RemoveData` and confirm nothing is left behind. Mention whether you have the Microsoft Store or the classic installer version of Claude.
+- **Windows, ChatGPT / Codex:** the same with `codex-profile.ps1`, and check that your main ChatGPT app still opens with its own account.
 - **Windows, `/handoff`:** in an empty test folder, start a conversation with one account's CLI command, run `claude-handoff -To <other account>`, `/resume` it with the other account's command, then hand it back and check that the first account sees the new messages. `-DryRun` shows what a handoff would do without writing anything. Delete the test folder's conversations afterwards.
 - **macOS:** `install ZzTest green`, open the launcher, sign in with the email code, `list`, then `uninstall ZzTest --remove-data`. Mention your macOS version and Apple Silicon or Intel.
 

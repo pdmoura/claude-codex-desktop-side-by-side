@@ -1,4 +1,4 @@
-# Claude Desktop Side by Side
+# Claude & Codex Desktop Side by Side
 
 **English** | [Português (Brasil)](README.pt-BR.md) | [Español](README.es.md)
 
@@ -8,21 +8,24 @@
 <p align="center"><b>Your main Claude account in orange, a second account in blue.<br>Both open at the same time, each with its own taskbar button.</b></p>
 
 > [!IMPORTANT]
-> **Sign in to each extra profile with "Continue with email": enter your email, then type the code you receive into the app. Don't click the link in the email, and don't use "Continue with Google".**
+> **Sign in to each extra Claude profile with "Continue with email": enter your email, then type the code you receive into the app. Don't click the link in the email, and don't use "Continue with Google".**
 > Google sign-in (and the link in the email) sends you back to your main Claude window, so the new profile never finishes signing in. [Details](#sign-in-important)
 
 Run **two or more Claude Desktop accounts at the same time**, for example a personal account and a work account, or accounts for two different companies. Each one gets its own window and its own **colored icon**.
 
 No more logging out and back in to switch accounts.
 
-**Jump to:** [Install on Windows](#install-windows) · [Install on macOS](#macos-experimental) · [Sign in](#sign-in-important) · [`/handoff`](#handoff)
+**New: it also works with OpenAI's ChatGPT / Codex desktop app on Windows.** See [ChatGPT / Codex](#codex).
+
+**Jump to:** [Install on Windows](#install-windows) · [Install on macOS](#macos-experimental) · [Sign in](#sign-in-important) · [`/handoff`](#handoff) · [ChatGPT / Codex](#codex)
 
 | Platform | Status | What you get |
 |---|---|---|
 | **Windows 10/11** | ✅ Tested | Separate accounts side by side, colored desktop/Start-menu shortcut **and colored taskbar button**, plus [`/handoff`](#handoff) to continue a Claude Code conversation in another account |
+| **Windows, [ChatGPT / Codex](#codex)** | ✅ Tested on Windows 11 | Separate ChatGPT accounts side by side, with colored shortcuts and taskbar buttons |
 | **macOS** | 🧪 Experimental, untested | Separate accounts side by side, colored launcher app (Dock/Launchpad/Spotlight). The running window keeps the normal Claude Dock icon |
 
-> **Unofficial community workaround.** Not affiliated with, endorsed by, or supported by Anthropic. It relies on standard Electron and OS behavior, not on a documented Claude feature, so an app update could break it. Native multi-account support is requested in [anthropics/claude-code#18435](https://github.com/anthropics/claude-code/issues/18435). If you want it too, add a 👍 there.
+> **Unofficial community workaround.** Not affiliated with, endorsed by, or supported by Anthropic or OpenAI. It relies on standard Electron and OS behavior, not on a documented Claude feature, so an app update could break it. Native multi-account support is requested in [anthropics/claude-code#18435](https://github.com/anthropics/claude-code/issues/18435). If you want it too, add a 👍 there.
 
 ## How it works
 
@@ -54,7 +57,7 @@ There are two ways to install. Both do exactly the same thing, so pick one.
 2. Copy this line, paste it into the window (**Ctrl+V** or right-click) and press **Enter**:
 
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -Command "cd ([IO.Path]::GetTempPath()); iwr https://github.com/pdmoura/claude-desktop-side-by-side/archive/refs/heads/main.zip -OutFile claude-side-by-side.zip -UseBasicParsing; Expand-Archive claude-side-by-side.zip claude-side-by-side -Force; & .\claude-side-by-side\claude-desktop-side-by-side-main\claude-profile.ps1 -Install -Name Work -Color blue"
+   powershell -NoProfile -ExecutionPolicy Bypass -Command "cd ([IO.Path]::GetTempPath()); iwr https://github.com/pdmoura/claude-desktop-side-by-side/archive/refs/heads/main.zip -OutFile claude-side-by-side.zip -UseBasicParsing; rm claude-side-by-side -Recurse -Force -ErrorAction Ignore; Expand-Archive claude-side-by-side.zip claude-side-by-side; & (Resolve-Path .\claude-side-by-side\*\claude-profile.ps1).Path -Install -Name Work -Color blue"
    ```
 
    The end of the line, `-Name Work -Color blue`, is the account's name and its icon color. You can change them before pressing Enter: see [Options](#install-options).
@@ -192,6 +195,69 @@ claude-handoff -Install                      # add /handoff to every account now
 
 ---
 
+<a id="codex"></a>
+## ChatGPT / Codex (Windows)
+
+<p align="center">
+  <img src="docs/codex-accounts-taskbar.png" alt="Three ChatGPT icons on the Windows taskbar: the main account in white, a second account in green and a third in blue" width="276">
+</p>
+
+[`codex-profile.ps1`](codex-profile.ps1) does the same for OpenAI's ChatGPT desktop app, which includes Codex: each extra account gets its own window, login, settings, Codex conversations and colored icon. Your normal ChatGPT app is untouched and stays your main account. You don't need Claude installed to use it.
+
+Tested on Windows 11 with ChatGPT 26.1218.14179.0 from the Microsoft Store, with the main app and two profiles open at the same time. Not affiliated with, endorsed by, or supported by OpenAI.
+
+### Install a profile
+
+Open PowerShell from the **Start** menu, paste this line and press **Enter**. Change `Work` and `green` to the name and [color](#colors) you want:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -Command "cd ([IO.Path]::GetTempPath()); iwr https://github.com/pdmoura/claude-desktop-side-by-side/archive/refs/heads/main.zip -OutFile claude-side-by-side.zip -UseBasicParsing; rm claude-side-by-side -Recurse -Force -ErrorAction Ignore; Expand-Archive claude-side-by-side.zip claude-side-by-side; & (Resolve-Path .\claude-side-by-side\*\codex-profile.ps1).Path -Install -Name Work -Color green"
+```
+
+If you downloaded the project instead, run this in its folder:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\codex-profile.ps1 -Install -Name Work -Color green
+```
+
+Then open **ChatGPT (Work)** from the desktop or Start menu and sign in. Run the line again with another name and color for each extra account.
+
+**Signing in is simpler than with Claude:** the browser sends the sign-in back to the window that asked for it, not to your main app. Just sign in to **one account at a time**, because every window uses the same local ports for this.
+
+### Other commands
+
+```powershell
+$cp = "$env:USERPROFILE\.codex-profiles\codex-profile.ps1"
+
+powershell -ExecutionPolicy Bypass -File $cp -List                               # list profiles
+powershell -ExecutionPolicy Bypass -File $cp -Install -Name Work -Color purple    # change color (keeps login)
+powershell -ExecutionPolicy Bypass -File $cp -Uninstall -Name Work                # remove shortcuts, keep login and conversations
+powershell -ExecutionPolicy Bypass -File $cp -Uninstall -Name Work -RemoveData    # remove everything for that profile
+```
+
+### Good to know
+
+- **"Windows setup" message:** if a profile asks for administrator access to finish setting up Windows, prefer **continuing without administrator access**. Codex's sandbox uses Windows accounts shared by the whole PC but keeps their secrets in each profile, so a full setup in a second profile might make your main app ask for it again. That is deduced from how the files are stored, not tested.
+- **Closing the window can leave the account running in the system tray.** Open its shortcut again to bring it back, or quit it from the tray.
+- `codex://` links and files opened with ChatGPT go to your main app.
+- Settings, plugins and MCP servers are separate for each profile.
+- Profiles start one after the other, a few seconds apart: the app crashed once in testing when two started in the same second.
+- As with Claude profiles, a small hidden PowerShell process stays in the background to keep the icon and to reopen the profile if an app update closes it. Reopening after an update hasn't been tested with ChatGPT yet.
+- [`/handoff`](#handoff) is only for Claude Code. There is no macOS version of this script yet.
+
+### How it works and where data lives
+
+The launcher starts the installed app with `--user-data-dir` and two environment variables that the app reads. They aren't documented, so an app update could change this.
+
+| Folder | Set with | What it holds |
+|---|---|---|
+| `%USERPROFILE%\.codex-profiles\<Name>\home` | `CODEX_HOME` | Codex login, settings and conversations |
+| `%USERPROFILE%\.codex-profiles\<Name>\data` | `CODEX_ELECTRON_USER_DATA_PATH` | Window data and the ChatGPT web session |
+
+The colored icon is the app's own white logo on a colored tile, made on your computer.
+
+---
+
 ## macOS (experimental)
 
 > 🧪 **Untested.** The macOS script uses the same Electron mechanism as the Windows one, but it hasn't been run on a Mac yet. If you try it, please file a [macOS test report](../../issues/new?template=macos_test_report.yml), even if everything worked.
@@ -236,7 +302,7 @@ macOS with Claude Desktop in `/Applications` or `~/Applications`. Only built-in 
 
 ## Sign in (important)
 
-This applies to every platform. Open the profile, then:
+This applies to Claude on every platform (for ChatGPT, see [ChatGPT / Codex](#codex)). Open the profile, then:
 
 1. Click **Continue with email**, not "Continue with Google".
 2. Enter the account's email (Gmail and Google Workspace addresses work too).
@@ -250,7 +316,7 @@ If your organization only allows Google/SSO sign-in, copy the `claude://...` lin
 
 `red`, `orange`, `yellow`, `green`, `teal`, `blue`, `indigo`, `purple`, `pink`, or any hue number from `0` to `360` (for example `195` for sky blue or `300` for magenta).
 
-The color is a hue shift of the Claude logo, so it keeps Claude's brightness and saturation. Black, white, grey and exact brand hex colors aren't supported.
+The color is a hue shift of the Claude logo, so it keeps Claude's brightness and saturation. Black, white, grey and exact brand hex colors aren't supported. ChatGPT profiles take the same color names, used as the background of the icon.
 
 ## Limitations
 
